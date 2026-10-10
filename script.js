@@ -236,6 +236,50 @@ const diarySections = [
                 end: 64
             }
         ]
+    },
+
+    {
+        "title": "RacingLine Billet Aluminium Coolant & Washer Fluid Caps",
+        "date": "October 2026",
+        "items": [
+            {
+                "type": "photos",
+                "start": 65,
+                "end": 67
+            }
+        ]
+    },
+
+    {
+        "title": "Wheel Alignment, H&R Lowering Springs & Forge Spacers",
+        "date": "October 2026",
+        "items": [
+            {
+                "type": "subheading",
+                "title": "H&R Lowering Springs • Forge 11mm Front / 13mm Rear Spacers • Wheel Alignment"
+            },
+            {
+                "type": "photos",
+                "start": 68,
+                "end": 72
+            }
+        ]
+    },
+
+    {
+        "title": "Apple CarPlay, Ghost Immobiliser & Dashcams — Base Systems",
+        "date": "October 2026",
+        "items": [
+            {
+                "type": "subheading",
+                "title": "Apple CarPlay, Ghost Immobiliser and Front & Rear Dashcams Fitted at Base Systems"
+            },
+            {
+                "type": "photos",
+                "start": 73,
+                "end": 74
+            }
+        ]
     }
 
 ];
@@ -833,3 +877,4 @@ document.addEventListener(
 ================================================== */
 
 loadDiary();
+
