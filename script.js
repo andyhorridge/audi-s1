@@ -280,6 +280,22 @@ const diarySections = [
                 "end": 74
             }
         ]
+    },
+
+    {
+        title: "TRC Front Splitter & Side Skirts",
+        date: "October 2026",
+        items: [
+            {
+                type: "subheading",
+                title: "Painted Body Colour"
+            },
+            {
+                type: "photos",
+                start: 75,
+                end: 77
+            }
+        ]
     }
 
 ];
@@ -877,4 +893,5 @@ document.addEventListener(
 ================================================== */
 
 loadDiary();
+
 
