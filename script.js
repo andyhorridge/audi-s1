@@ -296,6 +296,30 @@ const diarySections = [
                 end: 77
             }
         ]
+    },
+
+    {
+        title: "Diffuser — Painted Body Colour",
+        date: "December 2026",
+        items: [
+            { type: "photos", start: 78, end: 78 }
+        ]
+    },
+
+    {
+        title: "Turbo Technics Intake Pipe & Turbo Elbow Replacement",
+        date: "December 2026",
+        items: [
+            { type: "photos", start: 80, end: 80 }
+        ]
+    },
+
+    {
+        title: "RacingLine Turbo Muffler Delete",
+        date: "December 2026",
+        items: [
+            { type: "photos", start: 79, end: 79 }
+        ]
     }
 
 ];
@@ -893,5 +917,3 @@ document.addEventListener(
 ================================================== */
 
 loadDiary();
-
-
