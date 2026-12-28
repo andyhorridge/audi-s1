@@ -1,0 +1,60 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner’s Documents | Dan’s Audi S1</title>
+<link rel="stylesheet" href="/styles.css?v=15">
+<style>
+main{width:min(1050px,90%);margin:auto;padding:32px 0 70px}
+a{color:white;text-decoration:none}a:hover{text-decoration:underline}
+.top,.row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top{margin-bottom:60px;font-size:13px;letter-spacing:1px}
+h1{font-size:clamp(32px,6vw,68px);margin:12px 0;letter-spacing:-.04em}
+h2{font-size:24px;margin:42px 0 20px}
+p{line-height:1.55;color:#bbb}
+.mods-box{padding:22px}.mods-box h3{font-size:19px;margin:0}
+.mods-box p{margin:8px 0 0;color:#ccc}
+.row{border-top:1px solid #333;padding:18px 0;overflow-wrap:anywhere}
+.row small{color:#ddd;white-space:nowrap}
+details{margin-top:32px;border-top:1px solid #444;padding-top:22px}
+summary{cursor:pointer;font-weight:bold}details p{max-width:640px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="logo" href="/"><span>S</span>1</a><a href="/#documents">← Back to Dan’s Audi S1</a></div>
+<p class="section-small">F5 DFH &nbsp; / &nbsp; AUDI S1</p>
+<h1>OWNER’S DOCUMENTS</h1>
+<div class="red-line"></div>
+<h2>Service history</h2>
+<div class="mods-box">
+<h3>December 2026 — Awesome GTI</h3>
+<p>Full service and brake fluid change</p>
+<p>Gearbox, transfer box, rear differential and Haldex serviced</p>
+</div>
+<h2>Receipts &amp; photos</h2>
+{% assign count = 0 %}
+{% assign records = site.static_files | sort: 'path' | reverse %}
+{% for file in records %}
+{% assign folder = file.path | slice: 0, 10 %}
+{% assign ext = file.extname | downcase %}
+{% if folder == '/receipts/' %}
+{% if ext == '.pdf' or ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.heic' %}
+{% assign count = count | plus: 1 %}
+<a class="row" href="{{ file.path | uri_escape | escape }}" target="_blank" rel="noopener"><strong>{{ file.basename | replace: '_', ' ' | escape }}</strong><small>{{ ext | remove: '.' | upcase }} ↗</small></a>
+{% endif %}
+{% endif %}
+{% endfor %}
+{% if count == 0 %}<p>No receipts or photos have been published yet.</p>{% endif %}
+<details><summary>Owner upload</summary>
+<p>Files and filenames are public. Permanently remove personal details, addresses, payment information and location data before uploading. Check the redacted copy first.</p>
+<p>Choose a PDF or photo. Use a name like <strong>2026-12 Awesome GTI service.pdf</strong> so the newest records appear first. Sign in to GitHub with editing access, choose your files and select <strong>Commit changes</strong>. Refresh here after a few minutes.</p>
+<a class="button" href="https://github.com/andyhorridge/audi-s1/upload/main/receipts" target="_blank" rel="noopener">UPLOAD RECEIPTS OR PHOTOS ↗</a>
+</details>
+</main>
+</body>
+</html>
