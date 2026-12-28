@@ -320,8 +320,46 @@ const diarySections = [
         items: [
             { type: "photos", start: 79, end: 79 }
         ]
-    }
-
+    },
+{
+    "title": "Awesome GTI — Stage 1 & Drivetrain Upgrades",
+    "date": "December 2026",
+    "items": [
+        {
+            "type": "subheading",
+            "title": "RacingLine Stage 1 remap and Vibra-Technics lower engine mount"
+        },
+        {
+            "type": "subheading",
+            "title": "SACHS upgraded organic clutch and new dual-mass flywheel"
+        }
+    ]
+},
+{
+    "title": "H&R Front & Rear Anti-Roll Bars",
+    "date": "December 2026",
+    "items": [
+        {
+            "type": "subheading",
+            "title": "Whiteline adjustable front end links and SuperPro rear links"
+        }
+    ]
+},
+{
+    "title": "Machine Polish & Ceramic Coating",
+    "date": "December 2026",
+    "items": [
+        {
+            "type": "subheading",
+            "title": "Gtechniq Crystal Serum Light and EXOv5"
+        },
+        {
+            "type": "photos",
+            "start": 81,
+            "end": 85
+        }
+    ]
+}
 ];
 
 
