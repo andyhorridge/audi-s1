@@ -1,0 +1,44 @@
+name: Audi S1 Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: audi-s1-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Build and check the documents page
+        run: |
+          gem install jekyll -v 3.10.0 --no-document
+          jekyll build --safe
+          test -s _site/index.html
+          test -s _site/script.js
+          for file in receipts/2026-*Awesome_GTI*.png; do
+            cmp "$file" "_site/$file"
+            grep -Fq "/$file" _site/receipts/index.html
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
