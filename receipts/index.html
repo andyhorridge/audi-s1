@@ -19,9 +19,12 @@ p{line-height:1.55;color:#bbb}
 .mods-box{padding:22px}.mods-box h3{font-size:19px;margin:0}
 .mods-box p{margin:8px 0 0;color:#ccc}
 .row{border-top:1px solid #333;padding:18px 0;overflow-wrap:anywhere}
-.row small{color:#ddd;white-space:nowrap}
-details{margin-top:32px;border-top:1px solid #444;padding-top:22px}
-summary{cursor:pointer;font-weight:bold}details p{max-width:640px}
+summary.row{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;flex:none;border:solid #ff3946;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 4px}
+details[open] summary::after{transform:rotate(225deg);margin-top:8px}
+summary:hover strong{text-decoration:underline}
+details img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 24px}
 </style>
 </head>
 <body>
@@ -45,21 +48,26 @@ summary{cursor:pointer;font-weight:bold}details p{max-width:640px}
 {% if folder == '/receipts/' %}
 {% if ext == '.pdf' or ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.heic' %}
 {% assign count = count | plus: 1 %}
-<a class="row" href="{{ file.path | uri_escape | escape }}" target="_blank" rel="noopener"><strong>{% case file.name %}
+{% capture label %}{% case file.name %}
 {% when '2026-11-30_Awesome_GTI_HR_anti-roll_bars.png' %}30 Nov 2026 — H&amp;R anti-roll bars
 {% when '2026-12-17_Awesome_GTI_Eventuri_intake.png' %}17 Dec 2026 — Eventuri carbon intake
 {% when '2026-12-17_Awesome_GTI_Intercooler_and_parts.png' %}17 Dec 2026 — Intercooler, damping kit, sump &amp; brake lines
 {% when '2026-12-30_Awesome_GTI_Mounts_and_brake_lines.png' %}30 Dec 2026 — Engine and gearbox mounts, brake lines &amp; coolant cap
-{% else %}{{ file.basename | replace: '_', ' ' | escape }}{% endcase %}</strong><small>{{ ext | remove: '.' | upcase }} ↗</small></a>
+{% else %}{{ file.basename | replace: '_', ' ' | escape }}{% endcase %}{% endcapture %}
+{% assign label = label | strip %}
+{% if ext == '.pdf' or ext == '.heic' %}
+<a class="row" href="{{ file.path | uri_escape | escape }}"><strong>{{ label }}</strong></a>
+{% else %}
+<details>
+<summary class="row"><strong>{{ label }}</strong></summary>
+<img loading="lazy" src="{{ file.path | uri_escape | escape }}" alt="{{ label }}">
+</details>
+{% endif %}
 {% endif %}
 {% endif %}
 {% endfor %}
 {% if count == 0 %}<p>No receipts or photos have been published yet.</p>{% endif %}
-<details><summary>Owner upload</summary>
-<p>Files and filenames are public. Permanently remove personal details, addresses, payment information and location data before uploading. Check the redacted copy first.</p>
-<p>Choose a PDF or photo. Use a name like <strong>2026-12 Awesome GTI service.pdf</strong> so the newest records appear first. Sign in to GitHub with editing access, choose your files and select <strong>Commit changes</strong>. Refresh here after a few minutes.</p>
-<a class="button" href="https://github.com/andyhorridge/audi-s1/upload/main/receipts" target="_blank" rel="noopener">UPLOAD RECEIPTS OR PHOTOS ↗</a>
-</details>
+
 </main>
 </body>
 </html>
