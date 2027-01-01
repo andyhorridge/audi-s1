@@ -359,6 +359,16 @@ const diarySections = [
             "end": 85
         }
     ]
+},
+{
+    title: "Engine & Gearbox Mounts and Braided Brake Lines",
+    date: "December 2026",
+    items: [
+        { type: "subheading", title: "Vibra-Technics Fast Road — Right-Hand Engine Mount & Left-Hand Gearbox Mount" },
+        { type: "photos", start: 86, end: 87 },
+        { type: "subheading", title: "HEL Performance Braided Brake Lines" },
+        { type: "photos", start: 88, end: 88 }
+    ]
 }
 ];
 
