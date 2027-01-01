@@ -41,18 +41,20 @@ details img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 2
 </div>
 <h2>Receipts &amp; photos</h2>
 {% assign count = 0 %}
-{% assign records = site.static_files | sort: 'path' | reverse %}
-{% for file in records %}
+{% assign records = '' | split: ',' %}
+{% for file in site.static_files %}
 {% assign folder = file.path | slice: 0, 10 %}
 {% assign ext = file.extname | downcase %}
 {% if folder == '/receipts/' %}
 {% if ext == '.pdf' or ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' or ext == '.heic' %}
+{% assign key = file.name | replace: '2026-11-30_Awesome_GTI_HR_', '2026-11-29_Awesome_GTI_HR_' | replace: '2026-12-17_Awesome_GTI_Eventuri_', '2026-08-29_Awesome_GTI_Eventuri_' | replace: '2026-12-17_Awesome_GTI_Intercooler_', '2026-12-05_Awesome_GTI_Intercooler_' | replace: '2026-12-30_Awesome_GTI_Mounts_', '2026-11-29_Awesome_GTI_Mounts_' %}
+{% capture row %}
 {% assign count = count | plus: 1 %}
 {% capture label %}{% case file.name %}
-{% when '2026-11-30_Awesome_GTI_HR_anti-roll_bars.png' %}30 Nov 2026 — H&amp;R anti-roll bars
-{% when '2026-12-17_Awesome_GTI_Eventuri_intake.png' %}17 Dec 2026 — Eventuri carbon intake
-{% when '2026-12-17_Awesome_GTI_Intercooler_and_parts.png' %}17 Dec 2026 — Intercooler, damping kit, sump &amp; brake lines
-{% when '2026-12-30_Awesome_GTI_Mounts_and_brake_lines.png' %}30 Dec 2026 — Engine and gearbox mounts, brake lines &amp; coolant cap
+{% when '2026-11-30_Awesome_GTI_HR_anti-roll_bars.png' %}29 Nov 2026 — H&amp;R anti-roll bars
+{% when '2026-12-17_Awesome_GTI_Eventuri_intake.png' %}29 Aug 2026 — Eventuri carbon intake
+{% when '2026-12-17_Awesome_GTI_Intercooler_and_parts.png' %}5 Dec 2026 — Intercooler, damping kit, sump &amp; brake lines
+{% when '2026-12-30_Awesome_GTI_Mounts_and_brake_lines.png' %}29 Nov 2026 — Engine and gearbox mounts, brake lines &amp; coolant cap
 {% else %}{{ file.basename | replace: '_', ' ' | escape }}{% endcase %}{% endcapture %}
 {% assign label = label | strip %}
 {% if ext == '.pdf' or ext == '.heic' %}
@@ -63,9 +65,14 @@ details img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 2
 <img loading="lazy" src="{{ file.path | uri_escape | escape }}" alt="{{ label }}">
 </details>
 {% endif %}
+{% endcapture %}
+{% assign record = key | append: '<!--row-->' | append: row %}
+{% assign records = records | push: record %}
 {% endif %}
 {% endif %}
 {% endfor %}
+{% assign records = records | sort | reverse %}
+{% for record in records %}{{ record | split: '<!--row-->' | last }}{% endfor %}
 {% if count == 0 %}<p>No receipts or photos have been published yet.</p>{% endif %}
 
 </main>
