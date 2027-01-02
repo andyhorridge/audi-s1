@@ -33,16 +33,75 @@ details img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 2
 <p class="section-small">F5 DFH &nbsp; / &nbsp; AUDI S1</p>
 <h1>OWNER’S DOCUMENTS</h1>
 <div class="red-line"></div>
-<h2>Service history</h2>
+<h2>Service History &amp; Supporting Documents</h2>
 <div class="mods-box">
 <h3>December 2026 — Awesome GTI</h3>
 <p>Full service and brake fluid change</p>
 <p>Gearbox, transfer box, rear differential and Haldex serviced</p>
 </div>
+<details><summary class="row"><strong>8 Dec 2026 — Awesome GTI service record and inspection report</strong></summary>
+<img loading="lazy" src="/receipts/history-52.jpg" alt="8 Dec 2026 — Awesome GTI service record and inspection report — 1 of 5">
+<img loading="lazy" src="/receipts/history-48.jpg" alt="8 Dec 2026 — Awesome GTI service record and inspection report — 2 of 5">
+<img loading="lazy" src="/receipts/history-49.jpg" alt="8 Dec 2026 — Awesome GTI service record and inspection report — 3 of 5">
+<img loading="lazy" src="/receipts/history-50.jpg" alt="8 Dec 2026 — Awesome GTI service record and inspection report — 4 of 5">
+<img loading="lazy" src="/receipts/history-51.jpg" alt="8 Dec 2026 — Awesome GTI service record and inspection report — 5 of 5">
+</details>
+<details><summary class="row"><strong>8 Dec 2026 — Four-wheel alignment · 75,313 miles</strong></summary>
+<img loading="lazy" src="/receipts/history-53.jpg" alt="8 Dec 2026 — Four-wheel alignment · 75,313 miles">
+</details>
+<details><summary class="row"><strong>13 Nov 2026 — RacingLine turbo muffler delete and breather hose</strong></summary>
+<img loading="lazy" src="/receipts/history-54.jpg" alt="13 Nov 2026 — RacingLine turbo muffler delete and breather hose">
+</details>
+<details><summary class="row"><strong>1 Oct 2026 — Four-wheel alignment · 74,562 miles</strong></summary>
+<img loading="lazy" src="/receipts/history-43.jpg" alt="1 Oct 2026 — Four-wheel alignment · 74,562 miles">
+</details>
+<details><summary class="row"><strong>29 Sep 2026 — Ghost-II installation certificate</strong></summary>
+<img loading="lazy" src="/receipts/history-40.jpg" alt="29 Sep 2026 — Ghost-II installation certificate">
+</details>
+<details><summary class="row"><strong>24 Aug 2026 — Porsche fuel cap delivery note</strong></summary>
+<img loading="lazy" src="/receipts/history-34.jpg" alt="24 Aug 2026 — Porsche fuel cap delivery note">
+</details>
+<details><summary class="row"><strong>21 Jul 2026 — Snap Shades windscreen shade</strong></summary>
+<img loading="lazy" src="/receipts/history-33.jpg" alt="21 Jul 2026 — Snap Shades windscreen shade">
+</details>
+<details><summary class="row"><strong>1 Feb 2024 — MOT advisories</strong></summary>
+<img loading="lazy" src="/receipts/history-19.jpg" alt="1 Feb 2024 — MOT advisories">
+</details>
+<details><summary class="row"><strong>21 Jan 2022 — Spark plugs, pollen filter, oil and brake fluid · 32,640 miles</strong></summary>
+<img loading="lazy" src="/receipts/history-17.jpg" alt="21 Jan 2022 — Spark plugs, pollen filter, oil and brake fluid · 32,640 miles">
+</details>
+<details><summary class="row"><strong>21 Jan 2021 — Inspection and oil change · 28,829 miles</strong></summary>
+<img loading="lazy" src="/receipts/history-15.jpg" alt="21 Jan 2021 — Inspection and oil change · 28,829 miles">
+</details>
+<details><summary class="row"><strong>17 Jan 2020 — Brake fluid and Haldex oil · 24,483 miles</strong></summary>
+<img loading="lazy" src="/receipts/history-7.jpg" alt="17 Jan 2020 — Brake fluid and Haldex oil · 24,483 miles">
+</details>
+<details><summary class="row"><strong>17 Sep 2019 — Oil change · 21,987 miles</strong></summary>
+<img loading="lazy" src="/receipts/history-11.jpg" alt="17 Sep 2019 — Oil change · 21,987 miles">
+</details>
+<details><summary class="row"><strong>29 Jan 2019 — Inspection and pollen filter · 17,071 miles</strong></summary>
+<img loading="lazy" src="/receipts/history-10.jpg" alt="29 Jan 2019 — Inspection and pollen filter · 17,071 miles">
+</details>
+<details><summary class="row"><strong>19 Jan 2018 — Oil change · 9,042 miles</strong></summary>
+<img loading="lazy" src="/receipts/history-8.jpg" alt="19 Jan 2018 — Oil change · 9,042 miles">
+</details>
+<details><summary class="row"><strong>Audi road test and handover checklists</strong></summary>
+<img loading="lazy" src="/receipts/history-4.jpg" alt="Audi road test and handover checklists — 1 of 2">
+<img loading="lazy" src="/receipts/history-5.jpg" alt="Audi road test and handover checklists — 2 of 2">
+</details>
+<details><summary class="row"><strong>8 Mar 2016 — Audi delivery inspection</strong></summary>
+<img loading="lazy" src="/receipts/history-6.jpg" alt="8 Mar 2016 — Audi delivery inspection">
+</details>
+<details><summary class="row"><strong>Audi rubber floor mats — fitting instructions</strong></summary>
+<img loading="lazy" src="/receipts/history-29.jpg" alt="Audi rubber floor mats — fitting instructions — 1 of 2">
+<img loading="lazy" src="/receipts/history-30.jpg" alt="Audi rubber floor mats — fitting instructions — 2 of 2">
+</details>
 <h2>Receipts &amp; photos</h2>
 {% assign count = 0 %}
 {% assign records = '' | split: ',' %}
 {% for file in site.static_files %}
+{% assign prefix = file.name | slice: 0, 8 %}
+{% if prefix == 'history-' %}{% continue %}{% endif %}
 {% if file.name == '2026-11-13_invoice_p2.jpg' or file.name == '2026-11-13_invoice_p3.jpg' %}{% continue %}{% endif %}
 {% assign folder = file.path | slice: 0, 10 %}
 {% assign ext = file.extname | downcase %}
