@@ -43,6 +43,7 @@ details img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 2
 {% assign count = 0 %}
 {% assign records = '' | split: ',' %}
 {% for file in site.static_files %}
+{% if file.name == '2026-11-13_invoice_p2.jpg' or file.name == '2026-11-13_invoice_p3.jpg' %}{% continue %}{% endif %}
 {% assign folder = file.path | slice: 0, 10 %}
 {% assign ext = file.extname | downcase %}
 {% if folder == '/receipts/' %}
@@ -51,6 +52,27 @@ details img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 2
 {% capture row %}
 {% assign count = count | plus: 1 %}
 {% capture label %}{% case file.name %}
+{% when '2017-01-31_invoice.jpg' %}31 Jan 2017 — Audi S1 purchase and factory options
+{% when '2019-01-29_invoice.jpg' %}29 Jan 2019 — Southampton Audi service invoice
+{% when '2020-02-17_invoice.jpg' %}17 Feb 2020 — Southampton Audi MOT, Haldex service and tyres
+{% when '2022-01-21_invoice.jpg' %}21 Jan 2022 — Southampton Audi MOT and wiper blade
+{% when '2024-02-01_invoice.jpg' %}1 Feb 2024 — Lockerley Motors full service and MOT
+{% when '2025-01-24_invoice.jpg' %}24 Jan 2025 — Lockerley Motors front pads, oil service and MOT
+{% when '2025-04-25_invoice.jpg' %}25 Apr 2025 — Lockerley Motors front tyres and rear brakes
+{% when '2025-12-15_invoice.jpg' %}15 Dec 2025 — Greatbridge rear ABS sensor
+{% when '2025-12-19_invoice.jpg' %}19 Dec 2025 — Greatbridge ABS sensor warranty replacement
+{% when '2026-01-15_invoice.jpg' %}15 Jan 2026 — Greatbridge interim service and MOT
+{% when '2026-02-27_invoice.jpg' %}27 Feb 2026 — Greatbridge wiring loom
+{% when '2026-03-05_invoice.jpg' %}5 Mar 2026 — Greatbridge wiring loom fitting
+{% when '2026-08-04_invoice.jpg' %}4 Aug 2026 — Demon Plates number plates
+{% when '2026-08-11_invoice.jpg' %}11 Aug 2026 — Road &amp; Race bodywork and paint
+{% when '2026-08-19_invoice.jpg' %}19 Aug 2026 — Alloy wheel refurbishment and straightening
+{% when '2026-09-09_invoice.jpg' %}9 Sept 2026 — Awesome GTI H&amp;R springs, Forge spacers and alignment
+{% when '2026-09-17_invoice.jpg' %}17 Sept 2026 — Zaustworx mid silencer delete
+{% when '2026-09-29_invoice.jpg' %}29 Sept 2026 — Base Systems CarPlay, dashcams and Ghost immobiliser
+{% when '2026-10-22_invoice.jpg' %}22 Oct 2026 — Road &amp; Race paintwork and Audi badges
+{% when '2026-11-13_invoice.jpg' %}13 Nov 2026 — Awesome GTI service, clutch, flywheel and suspension
+{% when '2026-12-09_invoice.jpg' %}9 Dec 2026 — Awesome GTI rear anti-roll bar fitting and drop links
 {% when '2026-11-30_Awesome_GTI_HR_anti-roll_bars.png' %}29 Nov 2026 — H&amp;R anti-roll bars
 {% when '2026-12-17_Awesome_GTI_Eventuri_intake.png' %}29 Aug 2026 — Eventuri carbon intake
 {% when '2026-12-17_Awesome_GTI_Intercooler_and_parts.png' %}5 Dec 2026 — Intercooler, damping kit, sump &amp; brake lines
@@ -63,6 +85,10 @@ details img{display:block;width:100%;max-width:800px;height:auto;margin:0 auto 2
 <details>
 <summary class="row"><strong>{{ label }}</strong></summary>
 <img loading="lazy" src="{{ file.path | uri_escape | escape }}" alt="{{ label }}">
+{% if file.name == '2026-11-13_invoice.jpg' %}
+<img loading="lazy" src="/receipts/2026-11-13_invoice_p2.jpg" alt="{{ label }} — page 2">
+<img loading="lazy" src="/receipts/2026-11-13_invoice_p3.jpg" alt="{{ label }} — page 3">
+{% endif %}
 </details>
 {% endif %}
 {% endcapture %}
